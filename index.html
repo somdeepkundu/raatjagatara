@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="রাত জাগা তারা - Bengali Poetry, Stories, and Abstract Thoughts">
+    <meta name="author" content="Somdeep Kundu">
+    <title>রাত জাগা তারা | Night Awake Stars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0e27;
+            --bg-darker: #050812;
+            --text-light: #e8e6e1;
+            --text-muted: #a8a6a1;
+            --accent-gold: #d4af37;
+            --accent-teal: #4a9b8e;
+            --accent-purple: #8b6bb6;
+            --star-color: #ffd700;
+            --border-color: #1a1f3a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans Bengali', 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Animated stars background */
+        .stars-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--star-color);
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 14, 39, 0.8);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .site-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .site-subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            font-size: 1.3rem;
+            color: var(--accent-teal);
+            margin-top: 1rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(10, 14, 39, 0.95);
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        nav a.active {
+            color: var(--accent-gold);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        /* Main container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Category section */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(74, 155, 142, 0.1), rgba(139, 107, 182, 0.1));
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            background: linear-gradient(135deg, rgba(74, 155, 142, 0.2), rgba(139, 107, 182, 0.2));
+            border-color: var(--accent-teal);
+            transform: translateY(-5px);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .category-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Posts section */
+        .posts-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            height: 2px;
+            width: 100px;
+            background: var(--accent-teal);
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .post-card {
+            background: rgba(26, 31, 58, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-card:hover {
+            border-color: var(--accent-teal);
+            background: rgba(26, 31, 58, 0.9);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 40px rgba(74, 155, 142, 0.15);
+        }
+
+        .post-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .post-date {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            color: var(--accent-teal);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .post-title {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            font-size: 1.4rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .post-category {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .post-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .read-more {
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .read-more:hover {
+            color: var(--accent-gold);
+            gap: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(5, 8, 18, 0.95);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            font-weight: 600;
+        }
+
+        .footer-section a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-teal);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            margin: 0;
+        }
+
+        .social-links a:hover {
+            border-color: var(--accent-teal);
+            background: rgba(74, 155, 142, 0.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-teal);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* Utility classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-background" id="starsBackground"></div>
+
+    <header>
+        <div class="header-content">
+            <h1 class="site-title">রাত জাগা তারা</h1>
+            <p class="site-subtitle">Night Awake Stars</p>
+            <p class="tagline">কবিতা • গল্প • চিন্তা</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="active">হোম</a>
+            <a href="#poetry">কবিতা</a>
+            <a href="#diary">ডাইরি</a>
+            <a href="#abstract">Abstract</a>
+            <a href="#about">পরিচয়</a>
+            <a href="#connect">যোগাযোগ</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h1>স্বাগতম</h1>
+            <p>এখানে রাত জেগে লেখা কবিতা, গল্প এবং চিন্তার সমাহার। প্রতিটি শব্দ একটি তারার মতো, যা অন্ধকারে আলো ছড়ায়।</p>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories">
+            <div class="category-card">
+                <div class="category-icon">✨</div>
+                <h3>কবিতা</h3>
+                <p>আত্মার ডাক, মনের সুর এবং অনুভূতির সুন্দর মেলবন্ধন।</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">📖</div>
+                <h3>মন কেমনের ডাইরি</h3>
+                <p>দৈনন্দিন চিন্তা, অনুভূতি এবং জীবনের ছোট বড় কাহিনী।</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon">🌌</div>
+                <h3>Abstract</h3>
+                <p>দর্শন, বিমূর্ত চিন্তা এবং গভীর উপলব্ধির যাত্রা।</p>
+            </div>
+        </section>
+
+        <!-- Poetry Section -->
+        <section class="posts-section" id="poetry">
+            <h2 class="section-title">কবিতা</h2>
+            <div class="posts-grid">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২৬ জুন ১৯</div>
+                        <h3 class="post-title">নীল সীমানা</h3>
+                        <span class="post-category">কবিতা</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">একটা তারা, আজ পূর্ণিমা চাঁদের আবেশে তুলো তুলো মেঘের আড়ালে ভেসে আছে, চলছে মনে হয় নিজের বেগে কিন্তু আসলে সে না...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২৬ জানু ৩১</div>
+                        <h3 class="post-title">আমরা</h3>
+                        <span class="post-category">কবিতা</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">আমরা সবাই আদুরে ভালবাসার অঙ্গীকার ছড়িয়ে এসেছে নদী, দীন সারাদিন অপেক্ষায় আদুরে গলা...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২৬ জানু ৩১</div>
+                        <h3 class="post-title">চল</h3>
+                        <span class="post-category">কবিতা</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">চল আমার ভাঙ্গা চোরা শরীর আমাদের আটকে থাকা জংধরেযাওয়া গাড়ির টান চল আমাদের ভাদু টুসুর দেশ...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Diary Section -->
+        <section class="posts-section" id="diary">
+            <h2 class="section-title">মন কেমনের ডাইরি</h2>
+            <div class="posts-grid">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২৪ এপ্রিল ০৭</div>
+                        <h3 class="post-title">কিছু কথা..</h3>
+                        <span class="post-category">ডাইরি</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">যে বন্ধু যখন যা ভালো কাজ করেছে, আমি share করেছি.. উৎসাহ দিতে চেয়েছি, যাতে আরও করে...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২৪ মার্চ ১৩</div>
+                        <h3 class="post-title">আগুনের মত শান্তি</h3>
+                        <span class="post-category">ডাইরি</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">শান্তি হউক বন্ধু তোমার আরো একবার, আগুনের সামনে এসে, আমার পাশে দাঁড়াও...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২৩ অক্টো ১৩</div>
+                        <h3 class="post-title">ক্ষমা</h3>
+                        <span class="post-category">ডাইরি</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">ক্ষমার পৃথিবী, করুণার পৃথিবীকে জানে কোন যুগ ধরে বয়ে আসা—আদিম সনাতন ভালবাসার প্রতীক তারা...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abstract Section -->
+        <section class="posts-section" id="abstract">
+            <h2 class="section-title">Abstract</h2>
+            <div class="posts-grid">
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২২ জুলাই ০১</div>
+                        <h3 class="post-title">রথ…</h3>
+                        <span class="post-category">Abstract</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">কি আর চাই তোমা কাছে? এই আলো আলো পথ.. তোমার মহাকাশ ব্যাপী রথ.. ব্যাস.. আরো খানিকটা এগিয়ে যেতে চাই আমরা...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২২ মে ১৬</div>
+                        <h3 class="post-title">সুজাতা</h3>
+                        <span class="post-category">Abstract</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">একটি চিরন্তন নাম, চিরন্তন গল্প যা প্রজন্মের পর প্রজন্ম ধরে বেঁচে থাকে আমাদের স্মৃতিতে...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২২ মার্চ ২৮</div>
+                        <h3 class="post-title">Entropy ও ধ্যান</h3>
+                        <span class="post-category">Abstract</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">শক্তির অপচয় এবং মনের শান্তি - দুটি বিপরীত ধারণার এক অনন্য সংমিশ্রণ...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+
+                <div class="post-card">
+                    <div class="post-header">
+                        <div class="post-date">২০২২ ফেব ২১</div>
+                        <h3 class="post-title">ভাষা</h3>
+                        <span class="post-category">Abstract</span>
+                    </div>
+                    <div class="post-content">
+                        <p class="post-excerpt">ভাষা শুধু যোগাযোগের মাধ্যম নয়, এটি সংস্কৃতি, অনুভূতি এবং আত্মার প্রকাশ...</p>
+                        <a href="#" class="read-more">আরও পড়ুন →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="posts-section" id="about">
+            <h2 class="section-title">লেখক পরিচয়</h2>
+            <div style="background: rgba(26, 31, 58, 0.6); border: 1px solid var(--border-color); border-radius: 8px; padding: 3rem; margin-bottom: 2rem;">
+                <h3 style="color: var(--accent-gold); font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem;">সোমদীপ কুন্ডু</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem; line-height: 1.8;">
+                    কবি, চিন্তাবিদ এবং শিল্পী। রাত জেগে লেখা কবিতা এবং চিন্তার মাধ্যমে নিজেকে প্রকাশ করি। বিশ্বাস করি যে প্রতিটি শব্দের নিজস্ব একটি আত্মা আছে এবং প্রতিটি চিন্তার নিজস্ব একটি ঠিকানা আছে।
+                </p>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    এই সাইটটি আমার ভেতরের অন্ধকার রাতের তারাগুলোর সমাবেশ - যেখানে প্রতিটি কবিতা একটি তারার মতো, প্রতিটি চিন্তা একটি আলোর মতো যা অন্ধকারে পথ দেখায়।
+                </p>
+            </div>
+        </section>
+
+        <!-- Connect Section -->
+        <section class="posts-section" id="connect">
+            <h2 class="section-title">যোগাযোগ করুন</h2>
+            <div style="background: rgba(26, 31, 58, 0.6); border: 1px solid var(--border-color); border-radius: 8px; padding: 3rem; text-align: center;">
+                <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">
+                    আপনার প্রতিক্রিয়া, মতামত এবং ভালোবাসা আমাকে লেখতে অনুপ্রাণিত করে।
+                </p>
+                <div class="social-links" style="justify-content: center;">
+                    <a href="https://www.somdeepkundu.in/" title="Website" target="_blank">🌐</a>
+                    <a href="https://linkedin.com/in/somdeep-kundu" title="LinkedIn" target="_blank">💼</a>
+                    <a href="https://somdeepkundu.github.io/" title="GitHub" target="_blank">💻</a>
+                    <a href="https://raatjaga.wordpress.com/" title="Blog" target="_blank">📝</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>বিভাগ সমূহ</h4>
+                <a href="#poetry">কবিতা</a>
+                <a href="#diary">ডাইরি</a>
+                <a href="#abstract">Abstract</a>
+            </div>
+            <div class="footer-section">
+                <h4>আরও জানুন</h4>
+                <a href="https://raatjaga.wordpress.com/" target="_blank">মূল ব্লগ</a>
+                <a href="https://www.somdeepkundu.in/" target="_blank">পোর্টফোলিও</a>
+                <a href="https://github.com/somdeepkundu" target="_blank">GitHub</a>
+            </div>
+            <div class="footer-section">
+                <h4>সংযোগ</h4>
+                <div class="social-links">
+                    <a href="https://linkedin.com/in/somdeep-kundu" target="_blank" title="LinkedIn">in</a>
+                    <a href="https://github.com/somdeepkundu" target="_blank" title="GitHub">🐙</a>
+                    <a href="https://raatjaga.wordpress.com/" target="_blank" title="WordPress">📝</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ২০২৬ রাত জাগা তারা। সকল অধিকার সংরক্ষিত। | ডিজাইন করা হয়েছে ভালোবাসা দিয়ে 🌙</p>
+        </div>
+    </footer>
+
+    <script>
+        // Generate animated stars
+        function createStars() {
+            const starsContainer = document.getElementById('starsBackground');
+            const starCount = window.innerWidth > 1200 ? 100 : 50;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 2 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    // Update active link
+                    document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Initialize
+        createStars();
+    </script>
+</body>
+</html>
